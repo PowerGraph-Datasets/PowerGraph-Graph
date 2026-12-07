@@ -330,7 +330,7 @@ class GCN(GNN_basic):
 
         for layer in self.convs:
             x = layer(x, edge_index)
-            nn.PReLU()
+            x = nn.PReLU(x)
             x = F.dropout(x, self.dropout, training=self.training)
         return x
 
